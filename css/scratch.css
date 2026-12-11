@@ -1,0 +1,162 @@
+.navbar{
+    color:aliceblue;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:7px;
+    text-align:start;
+    background-color:black;
+    padding-top:0.5rem;
+    padding-bottom:0.5rem;
+}
+header.masthead {
+    color:whitesmoke;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size:70px;
+    background-color:darkslategray;
+    background-position: center center;
+    background-size: cover;
+    text-align: center;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+body {
+    background-color:lightgrey;
+}
+h2{
+    color:cadetblue;
+    font-weight:bold;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:45px;
+    padding-left:10px;
+}
+h3{
+        color:cadetblue;
+    font-weight:bold;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:30px;
+}
+h4{
+        color:cadetblue;
+    font-weight:bold;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:30px;
+}
+ol {
+    color:cadetblue;
+    font-weight:bold;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size:35px;
+    padding-top:10px;
+    padding-bottom:10px;
+    padding-right: 10px;
+}
+ul{
+    color:darkgray;
+    font-weight:bold;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:30px;
+    padding-top:5px;
+    padding-bottom:5px;
+}
+a{
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:20px;
+}
+p {
+    color:aliceblue;
+    font-weight:bold;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size:35px;
+    padding-top:10px;
+    padding-bottom:10px;
+    padding-right: 10px;
+}
+
+/* Layout and spacing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.navbar .container,
+.navbar-collapse {
+    width: 100%;
+}
+.navbar-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1.5rem;
+}
+.navbar-nav a { display: block; }
+.masthead-heading { max-width: 100%; }
+.page-content {
+    width: min(1200px, calc(100% - 3rem));
+    margin: 2rem auto;
+}
+.content-list {
+    margin: 0;
+    padding: 0 0 0 2.5rem;
+}
+.content-item {
+    margin: 0 0 2.5rem;
+    padding-left: 0.5rem;
+}
+.resort-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+    gap: 2rem;
+    align-items: center;
+}
+.resort-intro h2,
+.resort-intro p,
+.resort-intro ul { margin-top: 0; }
+.resort-intro ul { padding-left: 1.5rem; }
+.resort-intro img,
+.sundance-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.cool-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+.cool-media .youtube-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+}
+.cool-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.tableauPlaceholder {
+    width: 100%;
+    max-width: 683px;
+    margin: 1rem auto;
+    overflow: hidden;
+}
+.tableauViz { max-width: 100%; }
+.page-content > a { display: inline-block; margin: 0 0 2rem 2.5rem; }
+
+@media (max-width: 760px) {
+    .page-content { width: min(100% - 2rem, 600px); }
+    .resort-intro,
+    .cool-media { grid-template-columns: 1fr; }
+    .navbar-nav { flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+    .tableauPlaceholder { margin-left: 0; }
+}
+

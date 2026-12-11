@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bored Wheel</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f0e5;
+      --cream: #fffaf1;
+      --ink: #352b28;
+      --muted: #7d6c62;
+      --wine: #733d45;
+      --wine-dark: #572d35;
+      --gold: #bd9658;
+      --line: #e6d8c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 100px 18px 28px;
+      color: var(--ink);
+      background: radial-gradient(ellipse at top, #fffaf3 0%, var(--paper) 72%);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .site-nav {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 241, .96);
+    }
+    .site-nav ul {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(18px, 4vw, 42px);
+      width: min(100%, 1120px);
+      min-height: 68px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .site-nav a {
+      color: var(--wine);
+      text-decoration: none;
+      font: 700 .82rem/1.2 system-ui, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .site-nav a:hover { color: var(--wine-dark); text-decoration: underline; text-underline-offset: 5px; }
+    .site-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    .app {
+      width: min(100%, 760px);
+      padding: clamp(28px, 6vw, 56px);
+      text-align: center;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 22px 60px rgba(74, 48, 37, .12);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font: 700 .72rem/1.4 system-ui, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 500; letter-spacing: -.04em; }
+    .intro { margin: 12px 0 30px; color: var(--muted); font-size: 1.05rem; }
+    .wheel-wrap {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      margin: 0 auto 28px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #efe3d1;
+      box-shadow: 0 9px 24px rgba(74, 48, 37, .14), inset 0 0 0 4px #fffaf1;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: rotate(0deg);
+      transition: transform 4.8s cubic-bezier(.12,.72,.08,1);
+    }
+    .pointer {
+      position: absolute;
+      z-index: 2;
+      top: -3px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: translateX(-50%);
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 29px solid var(--wine);
+      filter: drop-shadow(0 2px 1px rgba(53,43,40,.25));
+    }
+    .hub {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 4px solid var(--cream);
+      border-radius: 50%;
+      background: var(--wine);
+      color: #fffaf1;
+      box-shadow: 0 2px 8px rgba(53,43,40,.22);
+      font-size: 1.1rem;
+    }
+    button {
+      min-width: 180px;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--wine);
+      color: var(--cream);
+      cursor: pointer;
+      font: 700 .95rem system-ui, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 5px 0 var(--wine-dark);
+      transition: transform .15s ease, background .15s ease;
+    }
+    button:hover { background: var(--wine-dark); }
+    button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--wine-dark); }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    button:disabled { cursor: wait; opacity: .75; }
+    .result { min-height: 1.6em; margin: 20px 0 0; color: var(--wine); font-size: 1.2rem; }
+    @media (prefers-reduced-motion: reduce) { canvas { transition-duration: .01ms; } }
+    @media (max-width: 520px) {
+      .site-nav { padding: 0 14px; }
+      .site-nav ul { justify-content: center; gap: 15px; min-height: 58px; }
+      .site-nav a { font-size: .68rem; letter-spacing: .04em; }
+      body { padding-top: 82px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="scratch.html">Scratch</a></li>
+      <li><a href="webapp.html" aria-current="page">The Bored Wheel</a></li>
+    </ul>
+  </nav>
+  <main class="app">
+    <p class="eyebrow">A little nudge in the right direction</p>
+    <h1>The Bored Wheel</h1>
+    <p class="intro">Let the wheel pick what comes next.</p>
+    <div class="wheel-wrap">
+      <span class="pointer" aria-hidden="true"></span>
+      <canvas id="wheel" aria-label="Choice wheel with eight options"></canvas>
+      <span class="hub" aria-hidden="true">✦</span>
+    </div>
+    <button id="spin" type="button">Spin the wheel</button>
+    <p class="result" id="result" aria-live="polite">Your next little adventure awaits.</p>
+  </main>
+  <script>
+    const options = ['Dinner out', 'Movie night', 'Live music', 'Karaoke', 'Dessert run', 'Game night', 'Dance party', 'Surprise me'];
+    const colors = ['#733d45', '#bd9658', '#9a6555', '#d3b57d', '#68444b', '#c68b68', '#856b57', '#b28b55'];
+    const canvas = document.querySelector('#wheel');
+    const ctx = canvas.getContext('2d');
+    const wheelWrap = document.querySelector('.wheel-wrap');
+    const spinButton = document.querySelector('#spin');
+    const result = document.querySelector('#result');
+    const wheel = document.querySelector('#wheel');
+    const slice = (Math.PI * 2) / options.length;
+    let rotation = 0;
+    let selected = 0;
+
+    function drawWheel() {
+      const size = Math.round(wheelWrap.clientWidth * 2);
+      canvas.width = size;
+      canvas.height = size;
+      const center = size / 2;
+      const radius = center - 5;
+      ctx.clearRect(0, 0, size, size);
+      options.forEach((label, index) => {
+        const start = -Math.PI / 2 + index * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = colors[index];
+        ctx.fill();
+        ctx.strokeStyle = '#fffaf1';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        const angle = start + slice / 2;
+        const textRadius = radius * .64;
+        ctx.save();
+        ctx.translate(center + Math.cos(angle) * textRadius, center + Math.sin(angle) * textRadius);
+        ctx.fillStyle = '#fffaf1';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `600 ${Math.max(16, size * .045)}px Georgia, serif`;
+        ctx.shadowColor = 'rgba(40, 25, 20, .18)';
+        ctx.shadowBlur = 2;
+        ctx.fillText(label, 0, 0, radius * .43);
+        ctx.restore();
+      });
+      ctx.beginPath();
+      ctx.arc(center, center, radius - 2, 0, Math.PI * 2);
+      ctx.strokeStyle = '#fffaf1';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
+
+    spinButton.addEventListener('click', () => {
+      if (spinButton.disabled) return;
+      spinButton.disabled = true;
+      result.textContent = 'The wheel is choosing…';
+      selected = Math.floor(Math.random() * options.length);
+      const current = rotation % 360;
+      const centerOfSlice = (selected + .5) * (360 / options.length);
+      const extraAngle = (360 - centerOfSlice - current + 720) % 360;
+      rotation += 5 * 360 + extraAngle;
+      wheel.style.transform = `rotate(${rotation}deg)`;
+    });
+
+    wheel.addEventListener('transitionend', () => {
+      result.textContent = `Your pick: ${options[selected]}.`;
+      spinButton.disabled = false;
+    });
+    new ResizeObserver(drawWheel).observe(wheelWrap);
+    drawWheel();
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/scratch.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Page</title>
+</head>
+<body>
+ <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+                        <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch</a></li>
+                        <li class="nav-item"><a class="nav-link" href="webapp.html">WebApp</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+<!-- Top of Page -->
+    <header class="masthead" id="top">
+        <div class="container">
+            <div class="masthead-heading text-center">Snowboarding Is "COOL"!</div>
+        </div>
+    </header>
+    <main class="page-content">
+        <!-- Resort Plugs -->
+        <ol class="content-list">
+            <li class="content-item">
+                <div class="resort-intro">
+                    <div class="resort-intro-text">
+                        <h2>How Do I Get Into Snowboarding?</h2>
+                        <p>First, start checking out places to board:</p>
+                        <ul>
+                            <li>Brighton Ski Resort - Near Cottonwood Heights, UT</li>
+                            <li>Sundance Mountain Resort - Near Provo, UT</li>
+                            <li>Beaver Mountain Ski Area - Near Garden City, UT</li>
+                        </ul>
+                    </div>
+                    <img class="brighton-image" src="assets/img/Fun Stuff/brighton.jpg" alt="Beautiful day at Brighton Ski Resort in Salt Lake County, Utah">
+                </div>
+            </li>
+            <!-- Cool Stuff -->
+            <li class="content-item">
+                <h3>How Do I Know If It's Worth A Shot?</h3>
+                <p>Next, get some inspiration. For example, check out the 2026 Olympic Snowboarding Highlights!</p>
+                <div class="cool-media">
+                    <iframe class="youtube-video" src="https://www.youtube.com/embed/IH7ofDG3G7g?si=-tsKjcHH1DaRpniZ" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <img src="assets/img/Fun Stuff/coolsnowboarder.jpg" alt="Serious shredding">
+                </div>
+            </li>
+            <li class="content-item">
+                <h4>But wait, how do I know what size of snowboard to rent?</h4>
+                <p>No problem! Check out this tool from Tableau Public where you can find out the size yourself.</p>
+                <!-- Tableau Embed -->
+                <div class="tableauPlaceholder" id="viz1796882745807" style="position: relative">
+                    <noscript><a href="#"><img alt="Length" src="https://public.tableau.com/static/images/Sn/SnowboardLengthCalculator/Length/1_rss.png"></a></noscript>
+                    <object class="tableauViz" style="display:none">
+                        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"><param name="embed_code_version" value="3">
+                        <param name="site_root" value=""><param name="name" value="SnowboardLengthCalculator%2FLength">
+                        <param name="tabs" value="no"><param name="toolbar" value="yes">
+                        <param name="static_image" value="https://public.tableau.com/static/images/Sn/SnowboardLengthCalculator/Length/1.png">
+                        <param name="animate_transition" value="yes"><param name="display_static_image" value="yes">
+                        <param name="display_spinner" value="yes"><param name="display_overlay" value="yes">
+                        <param name="display_count" value="yes"><param name="language" value="en-US">
+                    </object>
+                </div>
+                <script>
+                    const divElement = document.getElementById('viz1796882745807');
+                    const vizElement = divElement.getElementsByTagName('object')[0];
+                    vizElement.style.width = divElement.offsetWidth > 500 ? '683px' : '100%';
+                    vizElement.style.height = divElement.offsetWidth > 500 ? '827px' : '1303px';
+                    const scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </li>
+            <!-- Links -->
+            <li class="content-item">
+                <h3>I'm in! How do I know which resort I should choose?</h3>
+                <p>Try checking out reviews on TripAdvisor:</p>
+                <a href="https://www.tripadvisor.com/Hotels-g28965-zft19075-Utah-Hotels.html" target="_blank">TripAdvisor Link</a>
+                <h3>Enjoy Your Stay &amp; The Slopes!</h3>
+                <img class="sundance-image" src="assets/img/Fun Stuff/sundance.jpg" width:150px alt="Beautiful hotel at Sundance Mountain Resort">
+            </li>
+        </ol>
+        <a href="#top">Back To Top</a>
+    </main>
+<!-- End of Page -->
+</body>
+</html>
